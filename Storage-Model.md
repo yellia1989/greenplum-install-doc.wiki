@@ -14,3 +14,13 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
    当行中的很多列都需要在查询中使用到的时候采用
 2. Column-Orientation Model
    当行中列只有很少一部分需要用到的时候采用，只能在Append-Optimized Storage上采用。
+## Compression
+   压缩，只针对append-Optimized Storage
+
+# 测试
+|数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(row)
+|-|-|-|-|
+|10w||||
+|100w||||
+|500w||||
+|1000w||||
