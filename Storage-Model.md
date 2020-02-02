@@ -135,7 +135,7 @@ DISTRIBUTED BY (_rid);
 ```
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(column no compression)|Append-Optimized Storage(column no zlib-1)|Append-Optimized Storage(column no zlib-9)
 |-|-|-|-|-|-|
-|10w| 14915864 | 12358792 | 1413656 | 1706208 | 17170432 |
+|10w| 17170432 | 14915864 | 12358792 | 1706208 | 1413656 |
 |100w||||||
 |500w||||||
 |1000w||||||
