@@ -19,6 +19,28 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
 
 # 测试数据
 ```
+CREATE TABLE test10w.add_item_heap_10w (
+    _rid integer,
+    "time" timestamp without time zone,
+    logymd text,
+    loghms text,
+    roleid bigint,
+    zoneid integer,
+    usercreatetime timestamp without time zone,
+    usercreateymd text,
+    usercreatehms text,
+    moneytotal double precision,
+    activedays integer,
+    viplevel integer,
+    country text,
+    ostype integer,
+    operate text,
+    baseid integer,
+    add_num integer,
+    cur_num integer
+)
+DISTRIBUTED BY (_rid);
+
 CREATE TABLE test10w.add_item_append_10w (
     _rid integer,
     "time" timestamp without time zone,
@@ -41,6 +63,75 @@ CREATE TABLE test10w.add_item_append_10w (
 )
 WITH (appendonly='true')
 DISTRIBUTED BY (_rid)
+
+CREATE TABLE test10w.add_item_append_column_10w (
+    _rid integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    "time" timestamp without time zone ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    logymd text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    loghms text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    roleid bigint ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    zoneid integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    usercreatetime timestamp without time zone ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    usercreateymd text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    usercreatehms text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    moneytotal double precision ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    activedays integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    viplevel integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    country text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    ostype integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    operate text ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    baseid integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    add_num integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0),
+    cur_num integer ENCODING (compresstype=none,blocksize=32768,compresslevel=0)
+)
+WITH (appendonly='true', orientation='column')
+DISTRIBUTED BY (_rid);
+
+CREATE TABLE test10w.add_item_append_column_compression9_10w (
+    _rid integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    "time" timestamp without time zone ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    logymd text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    loghms text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    roleid bigint ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    zoneid integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    usercreatetime timestamp without time zone ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    usercreateymd text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    usercreatehms text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    moneytotal double precision ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    activedays integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    viplevel integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    country text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    ostype integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    operate text ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    baseid integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    add_num integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768),
+    cur_num integer ENCODING (compresstype=zlib,compresslevel=9,blocksize=32768)
+)   
+WITH (appendonly='true', orientation='column', compresstype=zlib, compresslevel='9')
+DISTRIBUTED BY (_rid);
+
+CREATE TABLE test10w.add_item_append_column_compression_10w (
+    _rid integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    "time" timestamp without time zone ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    logymd text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    loghms text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    roleid bigint ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    zoneid integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    usercreatetime timestamp without time zone ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    usercreateymd text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    usercreatehms text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    moneytotal double precision ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    activedays integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    viplevel integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    country text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    ostype integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    operate text ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    baseid integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    add_num integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768),
+    cur_num integer ENCODING (compresstype=zlib,compresslevel=1,blocksize=32768)
+)
+WITH (appendonly='true', orientation='column', compresstype=zlib, compresslevel='1')
+DISTRIBUTED BY (_rid);
 ```
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(row)
 |-|-|-|-|
