@@ -17,7 +17,7 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
 ## Compression
    压缩，只针对append-Optimized Storage
 
-# 测试
+# 测试数据
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(row)
 |-|-|-|-|
 |10w||||
