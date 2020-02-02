@@ -18,6 +18,30 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
    压缩，只针对append-Optimized Storage
 
 # 测试数据
+```
+CREATE TABLE test10w.add_item_append_10w (
+    _rid integer,
+    "time" timestamp without time zone,
+    logymd text,
+    loghms text,
+    roleid bigint,
+    zoneid integer,
+    usercreatetime timestamp without time zone,
+    usercreateymd text,
+    usercreatehms text,
+    moneytotal double precision,
+    activedays integer,
+    viplevel integer,
+    country text,
+    ostype integer,
+    operate text,
+    baseid integer,
+    add_num integer,
+    cur_num integer
+)
+WITH (appendonly='true')
+DISTRIBUTED BY (_rid)
+```
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(row)
 |-|-|-|-|
 |10w||||
