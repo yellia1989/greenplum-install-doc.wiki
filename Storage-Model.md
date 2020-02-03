@@ -1,7 +1,7 @@
 Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引擎的作用。
 本文主要探讨的内容如下：
 1. 存储模式的类型和它们各自的使用场景
-2. 针对10W，100W，500W数据，测试采用不同的存储模式所占用的空间大小。
+2. 针对10W，100W数据，测试采用不同的存储模式所占用的空间大小。
 
 # 存储模式的类型和它们各自的使用场景
 1. Heap Storage
@@ -135,6 +135,5 @@ DISTRIBUTED BY (_rid);
 ```
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(column no compression)|Append-Optimized Storage(column no zlib-1)|Append-Optimized Storage(column no zlib-9)
 |-|-|-|-|-|-|
-|10w| 17170432 | 14915864 | 12358792 | 1706208 | 1413656 |
-|100w||||||
-|500w||||||
+|10w| 16MB | 14MB | 11MB | 1MB | 1MB |
+|100w|162MB|140MB|115MB|14MB|11MB|
