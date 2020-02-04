@@ -133,7 +133,7 @@ CREATE TABLE test10w.add_item_append_column_compression_10w (
 WITH (appendonly='true', orientation='column', compresstype=zlib, compresslevel='1')
 DISTRIBUTED BY (_rid);
 ```
-|数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(column no compression)|Append-Optimized Storage(column no zlib-1)|Append-Optimized Storage(column no zlib-9)
+|数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(column no compression)|Append-Optimized Storage(column no zlib-1)|Append-Optimized Storage(column no zlib-9)|
 |-|-|-|-|-|-|
 |10w| 16MB | 14MB | 11MB | 1MB | 1MB |
 |100w|162MB|140MB|115MB|14MB|11MB|
