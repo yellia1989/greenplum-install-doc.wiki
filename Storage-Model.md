@@ -133,6 +133,10 @@ CREATE TABLE test10w.add_item_append_column_compression_10w (
 WITH (appendonly='true', orientation='column', compresstype=zlib, compresslevel='1')
 DISTRIBUTED BY (_rid);
 ```
+统计语句
+```
+SELECT sotaidtablename,sotaidtablesize/1024.0/1024 FROM gp_toolkit.gp_size_of_table_and_indexes_disk where sotaidschemaname='test10w' ORDER BY sotaidtablename;
+```
 |数据量行数|Heap Storage|Append-Optimized Storage(row)|Append-Optimized Storage(column no compression)|Append-Optimized Storage(column no zlib-1)|Append-Optimized Storage(column no zlib-9)|
 |-|-|-|-|-|-|
 |10w| 16MB | 14MB | 11MB | 1MB | 1MB |
