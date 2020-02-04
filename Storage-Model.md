@@ -137,3 +137,4 @@ DISTRIBUTED BY (_rid);
 |-|-|-|-|-|-|
 |10w| 16MB | 14MB | 11MB | 1MB | 1MB |
 |100w|162MB|140MB|115MB|14MB|11MB|
+|500w|812MB|||||
