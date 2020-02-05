@@ -9,7 +9,9 @@ heap表和ao表都需要清理。
 
 ## 什么时候清理表
 
-通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表 
+1.heap表  
+通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表  
+2.ao表
    
 ## 如何清理表
 
