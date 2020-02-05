@@ -5,7 +5,9 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
 
 # 存储模式的类型和它们各自的使用场景
 1. Heap Storage
-  默认的存储模式，对于数据量不多的，支持增删改查的表比较合适  
+默认的存储模式，对于数据量不多的(小于100w)，支持大量更新和删除的表比较合适。
+* 使用MVCC来实现一致性(处理update和delete的时候，Heap表并没有真正删除数据，而只是依靠version信息屏蔽老的数据，因此如果你的表有大量的update或者delete，表占用的物理空间会不断增大，这个时候需要依靠vacuum来清理老数据)
+* 支持分区表，只支持行存，不支持列存和压缩  
 2. Append-Optimized Storage
   针对查询做了优化，适用于large table，对需要经常更新的表不能选用此选项，主要用于数据分析。
 ## Storage Orientation Model
