@@ -9,7 +9,9 @@ Storage Model暂时直译存储模式吧，提供类似于mysql里的存储引�
 * 使用MVCC来实现一致性(处理update和delete的时候，Heap表并没有真正删除数据，而只是依靠version信息屏蔽老的数据，因此如果你的表有大量的update或者delete，表占用的物理空间会不断增大，这个时候需要依靠vacuum来清理老数据)
 * 支持分区表，只支持行存，不支持列存和压缩  
 2. Append-Optimized Storage
-  针对查询做了优化，适用于large table，对需要经常更新的表不能选用此选项，主要用于数据分析。
+针对查询做了优化，适用于large table，对需要经常更新的表不能选用此选项，主要用于数据分析。
+* AO表支持行存和列存，并且也支持对数据进行压缩
+* 不同于Heap表使用MVCC控制update和delete之后数据的可见性，AO表使用一个附加的bitmap表来实现，这个表的的内容就是表示AO表中哪些数据是可见的。对于有大量update和delete的AO表，同样需要vacuum进行维护，不过在AO表中，vacuum需要对bitmap进行重置并压缩物理文件，因此通常比Heap的vacuum要慢。
 ## Storage Orientation Model
   分为Row-Orientation Model，Column-Orientation Model两种，更进一步指定表中的每一行采用的存储模式。  
 1. Row-Orientation Model
