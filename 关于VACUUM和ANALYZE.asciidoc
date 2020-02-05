@@ -1,0 +1,13 @@
+# VACUUM
+VACUUM的作用是清理表中已删除或已更新的老版本的数据
+
+## 为什么需要清理表
+因为greenplum不会把update和delete的行从表中删除，只是放到了一个看不见的地方保存起来。所以当表中存在大量的update或者是delete的时候，表就会变得很臃肿，需要定期的清理。heap表才需要清理，append表不需要。  
+
+## 什么时候清理表  
+通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表 
+   
+## 如何清理表
+VACUUM tablename
+
+# ANALYZE
