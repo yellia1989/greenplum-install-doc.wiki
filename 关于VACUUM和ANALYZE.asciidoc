@@ -17,5 +17,8 @@ heap表和ao表都需要清理。
 整理表中的空洞，供后来插入的新数据使用。因此不会释放空间，执行时间短，执行的同时不影响别人使用表
 2. VACUUM FULL table name  
 释放表中的空洞占用的空间，执行时间长，应该在系统无人使用的时候执行
+```
+Plain VACUUM (without FULL) simply reclaims space and makes it available for re-use. This form of the command can operate in parallel with normal reading and writing of the table, as an exclusive lock is not obtained. VACUUM FULL does more extensive processing, including moving of tuples across blocks to try to compact the table to the minimum number of disk blocks. This form is much slower and requires an exclusive lock on each table while it is being processed.
+```
 
 # ANALYZE
