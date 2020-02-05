@@ -34,5 +34,5 @@ SELECT * from gp_toolkit.__gp_aovisimap_compaction_info('test.test10w.add_item_a
 
 # ANALYZE
 * ANALYZE语句的作用是更新统计信息让查询规划器能生成最优的查询计划
-* 在大型表上运行ANALYZE可能需要很长时间。如果在非常大的表的所有列上运行ANALYZE行不通，使用者可以只使用ANALYZE table(column, ...)为选择的列生成统计信息。确保包括用在连接、WHERE子句、SORT子句、GROUP BY子句或者HAVING子句中的列。
+* 在大型表上运行ANALYZE可能需要很长时间。如果在非常大的表的所有列上运行ANALYZE行不通，使用者可以只使用ANALYZE table(column, ...)为选择的列生成统计信息。确保包括用在连接、WHERE子句、SORT子句、GROUP BY子句或者HAVING子句中的列。  
 > https://gp-docs-cn.github.io/docs/best_practices/analyze.html
