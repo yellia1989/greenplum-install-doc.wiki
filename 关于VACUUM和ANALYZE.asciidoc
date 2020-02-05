@@ -11,8 +11,16 @@ heap表和ao表都需要清理。
 
 1.heap表
  
-通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表  
+通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表
+```
+select * from gp_toolkit. gp_bloat_diag;
+```  
+
 2.ao表
+通过gp_toolkit下提供的__gp_aovisimap_compaction_info函数
+```
+SELECT * from gp_toolkit.__gp_aovisimap_compaction_info('test.test10w.add_item_append_100w'::regclass);
+```
    
 ## 如何清理表
 
