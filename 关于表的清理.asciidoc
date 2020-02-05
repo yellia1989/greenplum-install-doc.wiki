@@ -2,7 +2,7 @@
   因为greenplum不会把update和delete的行从表中删除，只是放到了一个看不见的地方保存起来。所以当表中存在大量的update或者是delete的时候，表就是变得很臃肿，需要定期的清理。
   heap 表才需要清理，append表不需要。  
 # 什么时候清理表  
-  通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表   
+  通过gp_toolkit下提供的gp_bloat_diag view来判断是否需要清理表    
 # 如何清理表  
  VACUUM tablename
   
